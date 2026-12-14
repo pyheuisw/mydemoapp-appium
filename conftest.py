@@ -11,6 +11,15 @@ def driver(request):
    options.app_package = "com.saucelabs.mydemoapp.android"
    options.app_activity = ".view.activities.SplashActivity"
    options.app_wait_activity = "*"
+
+#    # 에뮬레이터를 화면 없이(Headless) 자동 실행
+#    options.avd = "Pixel_5"
+#    options.is_headless = True
+#    options.avd_launch_timeout = 120000
+#    options.avd_ready_timeout = 120000
+#    options.uiautomator2_server_launch_timeout = 120000
+#    options.adb_exec_timeout = 120000
+
    driver = webdriver.Remote("http://127.0.0.1:4723", options=options)
    yield driver
    # 테스트가 실패하면 자동으로 화면 캡처해서 Allure에 붙이기
