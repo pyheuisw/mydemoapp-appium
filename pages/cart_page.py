@@ -12,6 +12,7 @@ class CartPage(BasePage):
    TOTAL_PRICE_TEXT = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/totalPriceTV")
    REMOVE_BTN = (AppiumBy.ACCESSIBILITY_ID, "Removes product from cart")
    EMPTY_TITLE = (AppiumBy.ID, "com.saucelabs.mydemoapp.android:id/noItemTitleTV")
+   PROCEED_BTN = (AppiumBy.ACCESSIBILITY_ID, "Confirms products for checkout")
 
    def add_first_product_to_cart(self):
        self.click(self.FIRST_PRODUCT)
@@ -32,3 +33,6 @@ class CartPage(BasePage):
 
    def get_empty_title(self):
        return self.get_text(self.EMPTY_TITLE)
+
+   def proceed_to_checkout(self):
+       self.click(self.PROCEED_BTN)
