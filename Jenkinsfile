@@ -2,7 +2,6 @@ pipeline {
    agent any
    triggers {
        pollSCM('H/5 * * * *')
-       cron('TZ=Asia/Seoul\n0 15 * * 1-5')
    }
    stages {
        stage('1. 윈도우 환경 확인') {
